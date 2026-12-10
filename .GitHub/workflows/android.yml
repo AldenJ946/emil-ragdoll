@@ -1,0 +1,19 @@
+name: Build Android arm64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Inspect layout
+        run: |
+          ls -la
+          echo "NDK=$ANDROID_NDK_LATEST_HOME"
+          
